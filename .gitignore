@@ -1,0 +1,23 @@
+# Data, models & heavy spatial outputs (hosted separately on Zenodo)
+data/
+*.parquet
+*.gpkg
+*.pkl
+*.geojson
+*.tif
+*.nc
+
+# Manuscript drafts, reviews, planning notes & heavy rendered figures
+manuscript/
+figures/
+plan.md
+
+# Python & OS caches
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+Thumbs.db

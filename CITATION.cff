@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use BD-UpazilaClim in your research, please cite this dataset."
+title: "BD-UpazilaClim: A 45-year daily climate and extreme weather dataset for Bangladesh (1981-2025)"
+authors:
+  - family-names: "Shovon"
+    given-names: "Md. Minaruzzaman"
+    affiliation: "Department of Water Resources Engineering, Chittagong University of Engineering & Technology (CUET), Chattogram 4349, Bangladesh"
+    email: "minar.svn@gmail.com"
+version: 1.0.0
+date-released: 2026-12-05
+license: CC-BY-4.0
+keywords:
+  - Bangladesh
+  - Climate Dataset
+  - Bias Correction
+  - Quantile Delta Mapping
+  - Google Earth Engine
+  - ERA5-Land
+  - CHIRPS
+  - ETCCDI Extremes
