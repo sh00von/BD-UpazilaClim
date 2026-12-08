@@ -411,12 +411,12 @@ def main() -> None:
         qs, qo = fit_eqm_map(cal_wet["ml_raw_precip_int"].values, cal_wet["precip_mm"].values)
         thr_c = float(np.quantile(cal["pred_wet_prob"].values, 1.0 - np.mean(cal["precip_mm"].values >= 1.0)))
 
-        cal_qdm = apply_eqm_multiplicative(cal["ml_raw_precip_int"].values, qs, qo, mass_scale=1.0, cap=2.0)
-        cal_mm = np.where(cal["pred_wet_prob"].values >= thr_c, np.maximum(1.0, cal_qdm), 0.0)
+        cal_eqm = apply_eqm_multiplicative(cal["ml_raw_precip_int"].values, qs, qo, mass_scale=1.0, cap=2.0)
+        cal_mm = np.where(cal["pred_wet_prob"].values >= thr_c, np.maximum(1.0, cal_eqm), 0.0)
         mscale = float(np.clip(np.mean(cal["precip_mm"].values) / (np.mean(cal_mm) + 1e-6), 0.75, 1.25))
 
-        te_qdm = apply_eqm_multiplicative(loso.loc[m_te, "ml_raw_precip_int"].values, qs, qo, mass_scale=mscale, cap=2.0)
-        p_final[m_te] = np.where(loso.loc[m_te, "pred_wet_prob"].values >= thr_c, np.maximum(1.0, te_qdm), 0.0)
+        te_eqm = apply_eqm_multiplicative(loso.loc[m_te, "ml_raw_precip_int"].values, qs, qo, mass_scale=mscale, cap=2.0)
+        p_final[m_te] = np.where(loso.loc[m_te, "pred_wet_prob"].values >= thr_c, np.maximum(1.0, te_eqm), 0.0)
     loso["pred_precip_mm"] = p_final
 
     # Log pre-clamping thermal inversion rate before enforcing physical ordering

@@ -24,7 +24,7 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import numpy as np
 import pandas as pd
-from scipy.stats import kendalltau, theilslopes
+from scipy.stats import kendalltau, pearsonr, theilslopes
 
 ROOT = Path(__file__).resolve().parent.parent
 BND_DIR = ROOT / "data" / "raw" / "boundaries"
@@ -64,13 +64,6 @@ ZONE_LABELS = {
 }
 
 FEATURE_LABELS = {
-    "idw_precip_obs": "Neighbor Station Precip (IDW)",
-    "idw_precip_wet_frac": "Neighbor Wet-Day Fraction (IDW)",
-    "idw_res_tmax_c": "Neighbor Tmax Residual (IDW)",
-    "idw_res_tmin_c": "Neighbor Tmin Residual (IDW)",
-    "idw_res_tmean_c": "Neighbor Tmean Residual (IDW)",
-    "idw_res_rh_pct": "Neighbor RH Residual (IDW)",
-    "idw_res_wind10m_ms": "Neighbor Wind Residual (IDW)",
     "precip_multi_mean": "Multi-Source Precip Mean",
     "precip_multi_max": "Multi-Source Precip Max",
     "chirps_precip_mm": "CHIRPS Daily Precip",
@@ -94,7 +87,6 @@ FEATURE_LABELS = {
     "era5_tdew_c": "ERA5-Land Dewpoint",
     "dist_meghalaya_deg": "Distance to Meghalaya Hills",
     "dist_coast_deg": "Distance to Bay of Bengal",
-    "dist_nearest_st_km": "Distance to Nearest Station",
     "dem_m": "Elevation (GLO-30 DEM)",
     "slope_deg": "Terrain Slope",
     "doy_sin": "Seasonal Harmonic (sin DOY)",
@@ -126,6 +118,18 @@ plt.rcParams.update({
     "savefig.dpi": 600,
     "figure.facecolor": "white",
 })
+
+
+def compute_kge(obs: np.ndarray, pred: np.ndarray) -> float:
+    """Kling-Gupta Efficiency (same formula as 04_train_validate_models.py)."""
+    mask = np.isfinite(obs) & np.isfinite(pred)
+    o, p = obs[mask], pred[mask]
+    if len(o) < 15 or np.std(o) == 0 or np.std(p) == 0:
+        return float("nan")
+    r = pearsonr(o, p)[0]
+    alpha = np.std(p) / np.std(o)
+    beta = np.mean(p) / (np.mean(o) + 1e-9)
+    return float(1.0 - np.sqrt((r - 1.0) ** 2 + (alpha - 1.0) ** 2 + (beta - 1.0) ** 2))
 
 
 def style_map_axes(ax: plt.Axes, bd_outline: gpd.GeoDataFrame) -> None:
@@ -268,11 +272,12 @@ def fig2_loso_validation(upz: gpd.GeoDataFrame, bd_outline: gpd.GeoDataFrame) ->
     ax_m.hexbin(m["obs"], m["pred"], gridsize=40, cmap="YlGnBu", mincnt=1, bins="log", extent=[0, hi_m, 0, hi_m])
     ax_m.plot([0, hi_m], [0, hi_m], color=PAL["era5"], ls="--", lw=1.3)
     r2_m = 1.0 - np.sum((m["pred"] - m["obs"]) ** 2) / np.sum((m["obs"] - m["obs"].mean()) ** 2)
+    kge_m = compute_kge(m["obs"].values, m["pred"].values)
     rmse_m = np.sqrt(np.mean((m["pred"] - m["obs"]) ** 2))
     bias_m = np.mean(m["pred"] - m["obs"])
     ax_m.text(
         0.04, 0.95,
-        f"Monthly LOSO (n = {len(m):,})\n$R^2$ = {r2_m:.3f} | KGE = 0.871\nRMSE = {rmse_m:.1f} mm | Bias = {bias_m:+.1f} mm",
+        f"Monthly LOSO (n = {len(m):,})\n$R^2$ = {r2_m:.3f} | KGE = {kge_m:.3f}\nRMSE = {rmse_m:.1f} mm | Bias = {bias_m:+.1f} mm",
         transform=ax_m.transAxes, va="top", fontsize=7.6,
         bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="#CCCCCC", alpha=0.92),
     )

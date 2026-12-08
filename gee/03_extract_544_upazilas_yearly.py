@@ -5,7 +5,7 @@ Ultra-fast GEE raster-to-Upazila extraction (1981-2025) for all 544 Bangladesh
 Admin-3 Upazilas using GEE ImageCollection.toBands() + in-memory GeoTIFF
 download + exact rasterio sampling & nearest-land coastal fill.
 
-Only ~6 GEE requests per year -> all 46 years complete in ~5-8 minutes!
+Only ~6 GEE requests per year -> all 45 years complete in ~5-8 minutes!
 """
 
 from __future__ import annotations

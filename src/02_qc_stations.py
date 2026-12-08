@@ -6,8 +6,8 @@ converts to SI units, applies strict WMO Quality Control:
   - Retains strictly full 24-hour GSOD precipitation flags ('D', 'F', 'G')
     and masks non-reporting ('I', blank), contradiction ('H'), and partial-day
     ('A', 'B', 'C', 'E') flags to NaN.
-  - Rejects corrupted/dead precipitation station-years (<250 valid days,
-    zero variance, or unphysical <10% wet-day frequency / <500 mm/yr in
+  - Rejects corrupted/dead precipitation station-years (<200 valid days,
+    zero variance, or unphysical <12% wet-day frequency / <600 mm/yr in
     humid monsoon Bangladesh).
   - Strictly clips to complete calendar years 1981-01-01 through 2025-12-31.
 """
