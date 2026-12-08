@@ -205,7 +205,7 @@ def main() -> None:
     static_cols = ["upazila_id", "upazila_name", "climate_zone", "lat", "lon", "dem_m", "slope_deg", "dist_coast_deg", "dist_meghalaya_deg"]
 
     # Load all 1981-2025 annual raw extracts and pad +/-3 days across year boundaries
-    years = list(range(1981, 2026))
+    years = list(range(1981, 2026))  # 1981–2025 inclusive
     raw_by_yr = {}
     for yr in years:
         fp = GEE_UPZ_DIR / f"upazilas_{yr}.parquet"
@@ -304,6 +304,8 @@ def main() -> None:
             print(f"Processed through {yr} (pre-clamp thermal inv: {pre_inv}/{len(df)})", flush=True)
 
     full = pd.concat(out_parts, ignore_index=True)
+    # NOTE: this writes one local file; at deposit time it is split into five
+    # decade chunks (1981-1989, 1990-1999, 2000-2009, 2010-2019, 2020-2025) — see README/USAGE.py.
     daily_path = PROC_DIR / "BD_UpazilaClim_Daily_1981_2025.parquet"
     full.to_parquet(daily_path, index=False)
 

@@ -2,11 +2,11 @@
 gee/02_extract_station_covariates.py
 ------------------------------------
 Extracts static terrain/geographic covariates and daily dynamic covariates
-from Google Earth Engine (1981-2026) at all QC-validated Bangladesh weather
+from Google Earth Engine (1981-2025) at all QC-validated Bangladesh weather
 stations:
   - ECMWF/ERA5_LAND/DAILY_AGGR (Tmax, Tmin, Tmean, Tdew, u10, v10, SRad, SP, Precip)
   - UCSB-CHG/CHIRPS/DAILY (high-res ~5.5 km precipitation)
-  - NOAA/PERSIANN-CDR (independent satellite precipitation, 1983-2026)
+  - NOAA/PERSIANN-CDR (independent satellite precipitation, 1983-2025)
   - COPERNICUS/DEM/GLO30 (elevation, slope)
 
 Runs year-by-year with exponential backoff and caches each year to Parquet so
@@ -153,7 +153,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--project", type=str, default=None, help="GEE Cloud Project ID")
     parser.add_argument("--start-year", type=int, default=1981)
-    parser.add_argument("--end-year", type=int, default=2026)
+    parser.add_argument("--end-year", type=int, default=2025)
     parser.add_argument("--workers", type=int, default=6)
     args = parser.parse_args()
 

@@ -1,7 +1,7 @@
 """
 03_build_master_feature_table.py
 --------------------------------
-Merges QC'd Bangladesh NOAA station observations (1981-2026) with extracted
+Merges QC'd Bangladesh NOAA station observations (1981-2025) with extracted
 GEE daily covariates (ERA5-Land, CHIRPS, PERSIANN-CDR) and static terrain/coastal
 covariates, converts all variables to SI units, engineers antecedent & harmonic
 features, and writes:

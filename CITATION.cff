@@ -6,8 +6,10 @@ authors:
     given-names: "Md. Minaruzzaman"
     affiliation: "Department of Water Resources Engineering, Chittagong University of Engineering & Technology (CUET), Chattogram 4349, Bangladesh"
     email: "minar.svn@gmail.com"
-version: 1.0.0
+version: 2.0.0
 date-released: 2026-12-05
+doi: "10.5281/zenodo.24856128"
+repository-code: "https://github.com/sh00von/BD-UpazilaClim"
 license: CC-BY-4.0
 keywords:
   - Bangladesh

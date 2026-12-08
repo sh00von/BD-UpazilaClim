@@ -1,7 +1,7 @@
 """
 07_supplementary_audits.py
 --------------------------
-Generates reviewer-proof Q1 Supplementary Audit tables for Scientific Data:
+Generates supplementary audit tables:
   1. TableS1_Stratified_Zone_Season_LOSO.csv (6 climate sub-zones x 4 seasons)
   2. TableS2_Trend_Preservation_Audit.csv (Fixed long-record station cohort,
      including precip_mm transparently — zero station-entry confounding!)

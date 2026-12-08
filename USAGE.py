@@ -1,14 +1,24 @@
-"""Minimal 20-line usage example for BD-UpazilaClim (1981-2025)."""
+"""Minimal usage example for BD-UpazilaClim (1981-2025)."""
 
 from pathlib import Path
 import geopandas as gpd
 import pandas as pd
+import pyarrow.dataset as ds
 
 PROC = Path("data/processed")
 BND = Path("data/raw/boundaries/bd_upazilas.gpkg")
 
-# 1. Load daily bias-corrected Upazila climate panel
-daily = pd.read_parquet(PROC / "BD_UpazilaClim_Daily_1981_2025.parquet")
+# 1. Load daily bias-corrected Upazila climate panel (five decade chunks,
+#    as deposited on Zenodo; the pipeline script writes one local file
+#    that is split into these chunks at deposit time)
+DAILY_CHUNKS = [
+    "BD_UpazilaClim_Daily_1981_1989.parquet",
+    "BD_UpazilaClim_Daily_1990_1999.parquet",
+    "BD_UpazilaClim_Daily_2000_2009.parquet",
+    "BD_UpazilaClim_Daily_2010_2019.parquet",
+    "BD_UpazilaClim_Daily_2020_2025.parquet",
+]
+daily = ds.dataset([PROC / f for f in DAILY_CHUNKS], format="parquet").to_table().to_pandas()
 print("Daily panel shape:", daily.shape)
 
 # Example: Inspect June 2022 monsoon rainfall in Sylhet Sadar

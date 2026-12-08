@@ -1,7 +1,7 @@
 """
-06_generate_q1_figures.py
--------------------------
-Generates a cohesive, Nature / Scientific Data publication-grade 6-figure suite
+06_generate_figures.py
+----------------------
+Generates the 6-figure suite for the manuscript
 (600 DPI PNG + Vector PDF) using ONE unified colorblind-safe visual theme:
   - Fig1_Study_Domain_and_Station_Network
   - Fig2_LOSO_Spatial_Validation_and_Scatter
@@ -33,9 +33,9 @@ PROC_DIR = ROOT / "data" / "processed"
 FIG_DIR = ROOT / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
-# === UNIFIED NATURE PORTFOLIO VISUAL THEME ===
+# === UNIFIED VISUAL THEME ===
 PAL = {
-    "ours": "#0B559F",       # Deep Nature Blue (BD-UpazilaClim)
+    "ours": "#0B559F",       # Deep Blue (BD-UpazilaClim)
     "oot": "#1B9E77",        # Emerald Teal (Out-of-Time / Secondary)
     "era5": "#D95F02",       # Vermilion (Raw ERA5-Land)
     "chirps": "#E6AB02",     # Warm Amber (Raw CHIRPS)
@@ -355,7 +355,7 @@ def fig3_precip_drizzle_and_extremes() -> None:
     save_fig(fig, "Fig3_Rainfall_Drizzle_Extreme_QQ_and_Flood_Cases")
 
 
-def fig4_benchmarks_conformal_shap() -> None:
+def fig4_benchmarks_conformal() -> None:
     met = pd.read_csv(INTERIM_DIR / "validation_summary_metrics.csv")
     s1 = pd.read_csv(PROC_DIR / "TableS1_Stratified_Zone_Season_LOSO.csv")
     with (INTERIM_DIR / "conformal_calibration.json").open() as f:
@@ -566,7 +566,7 @@ def main() -> None:
     fig1_study_domain(upz, bd_outline)
     fig2_loso_validation(upz, bd_outline)
     fig3_precip_drizzle_and_extremes()
-    fig4_benchmarks_conformal_shap()
+    fig4_benchmarks_conformal()
     fig5_and_fig6_upazila_trends(upz, bd_outline)
 
 

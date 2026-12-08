@@ -3,7 +3,7 @@
 **BD-UpazilaClim: A 45-year daily climate and extreme weather dataset for Bangladesh (1981–2025)**
 
 ## Overview
-`BD-UpazilaClim` harmonizes multi-source satellite and reanalysis products (`ERA5-Land`, `CHIRPS`, `PERSIANN-CDR`) with 35 QC-validated Bangladesh synoptic weather stations (NOAA GSOD/ISD, 173,112 station-days) using a **Hybrid Two-Stage Hurdle + Spatial ML-QDM + Split Spatial Conformal Uncertainty** pipeline.
+`BD-UpazilaClim` harmonizes multi-source satellite and reanalysis products (`ERA5-Land`, `CHIRPS`, `PERSIANN-CDR`) with 35 QC-validated Bangladesh synoptic weather stations (NOAA GSOD/ISD, 173,112 station-days) using a **Hybrid Two-Stage Hurdle + out-of-fold Empirical Quantile Mapping (eQM) + Nested Spatial Conformal Uncertainty** pipeline.
 
 ### Key Features
 * **Spatial Coverage:** All **544 Bangladesh Admin-3 Upazilas/Thanas** across 6 climate sub-zones (`Central_Floodplain`, `NW_Barind`, `NE_Sylhet_Haor`, `SE_Hills_Coast`, `SC_Delta`, `SW_Coast`).
@@ -20,17 +20,17 @@ python src/02_qc_stations.py
 
 # Phase 2: Google Earth Engine extraction (requires GEE Cloud Project ID)
 python gee/02_extract_station_covariates.py --project <YOUR_GEE_PROJECT>
-python gee/03_extract_495_upazilas_yearly.py --project <YOUR_GEE_PROJECT>
+python gee/03_extract_544_upazilas_yearly.py --project <YOUR_GEE_PROJECT>
 
 # Phase 3: Master table, 35-station LOSO-CV, OOT (2016-2025) & conformal calibration
 python src/03_build_master_feature_table.py
 python src/04_train_validate_models.py
 
-# Phase 4 & 5: Final 544-Upazila dataset, WMO/ETCCDI extremes, audits & 6 Q1 figures
+# Phase 4 & 5: Final 544-Upazila dataset, WMO/ETCCDI extremes, audits & 6 figures
 python src/05_generate_upazila_dataset.py
 python src/07_supplementary_audits.py
-python src/06_generate_q1_figures.py
+python src/06_generate_figures.py
 ```
 
 ## Quickstart
-See `USAGE.py` for a 20-line Python example to load `BD_UpazilaClim_Daily_1981_2025.parquet` and `BD_UpazilaClim_ETCCDI_Annual_1981_2025.csv`.
+See `USAGE.py` for a short Python example to load the five decade-partitioned daily files (`BD_UpazilaClim_Daily_1981_1989.parquet`, `BD_UpazilaClim_Daily_1990_1999.parquet`, `BD_UpazilaClim_Daily_2000_2009.parquet`, `BD_UpazilaClim_Daily_2010_2019.parquet`, `BD_UpazilaClim_Daily_2020_2025.parquet`, combined with `pyarrow.dataset`) and `BD_UpazilaClim_ETCCDI_Annual_1981_2025.csv`.

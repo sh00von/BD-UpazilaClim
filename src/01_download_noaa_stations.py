@@ -2,10 +2,10 @@
 01_download_noaa_stations.py
 ----------------------------
 Downloads the official NOAA NCEI ISD station inventory, identifies all Bangladesh
-synoptic stations active between 1981 and 2026 (CTRY == 'BG'), and downloads their
+synoptic stations active between 1981 and 2025 (CTRY == 'BG'), and downloads their
 daily Global Summary of the Day (GSOD) CSVs from the public NOAA AWS S3 mirror.
 
-100% open, free, and legally reproducible for Scientific Data (Nature).
+100% open, free, and legally reproducible.
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ ISD_HISTORY_URL = "https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv"
 GSOD_S3_BASE = "https://noaa-gsod-pds.s3.amazonaws.com"
 
 START_YEAR = 1981
-END_YEAR = 2026
+END_YEAR = 2025
 MAX_WORKERS = 16
 
 

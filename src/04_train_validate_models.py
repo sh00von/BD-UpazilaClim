@@ -1,7 +1,7 @@
 """
 04_train_validate_models.py
 ---------------------------
-Leak-free, physically homogeneous BD-UpazilaClim Q1 modeling & validation suite:
+Leak-free, physically homogeneous BD-UpazilaClim modeling & validation suite:
   1. Uses temporally homogeneous satellite/reanalysis + terrain + +/-1-day synoptic
      predictors (zero non-homogeneous GSOD IDW propagation -> eliminates 1981-1995
      step-jump & 2021 outage artifacts and guarantees zero spatial/temporal leakage).
@@ -9,7 +9,7 @@ Leak-free, physically homogeneous BD-UpazilaClim Q1 modeling & validation suite:
      Mass-Conserving Empirical Quantile Mapping (eQM) for Precipitation.
   3. Residual LightGBM + Out-of-Fold eQM with constant-delta tail extrapolation
      for Continuous Variables (Tmax, Tmin, Tmean, RH, Wind10m).
-  4. Strict Q1 Validation:
+  4. Strict Validation:
      - 35-Station Leave-One-Station-Out CV (LOSO-CV, 1981-2025)
      - Strict Spatio-Temporal Block Out-of-Time (LOSO x 2016-2025: trained on 34
        stations in 1981-2015, evaluated blindly on the withheld 35th station in 2016-2025)

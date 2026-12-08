@@ -1,7 +1,7 @@
 """
-gee/03_extract_495_upazilas_yearly.py
+gee/03_extract_544_upazilas_yearly.py
 -------------------------------------
-Ultra-fast GEE raster-to-Upazila extraction (1981-2026) for all 544 Bangladesh
+Ultra-fast GEE raster-to-Upazila extraction (1981-2025) for all 544 Bangladesh
 Admin-3 Upazilas using GEE ImageCollection.toBands() + in-memory GeoTIFF
 download + exact rasterio sampling & nearest-land coastal fill.
 
@@ -207,7 +207,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--project", type=str, default=None)
     parser.add_argument("--start-year", type=int, default=1981)
-    parser.add_argument("--end-year", type=int, default=2026)
+    parser.add_argument("--end-year", type=int, default=2025)
     parser.add_argument("--workers", type=int, default=6)
     args = parser.parse_args()
 
